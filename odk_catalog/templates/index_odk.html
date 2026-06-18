@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>АО ОДК</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            {% if session.get('login') %}
+            <p>Пользователь: <strong>{{ session['login'] }}</strong></p>
+            <a class="logout_a" href="/logout"><strong>Выйти</strong></a>
+            {% endif %}
+            <div class="header-container">
+                <h1>Каталог продукции АО "ОДК"</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                {% if session.get('user_id') %}
+                <a href="/catalog">Каталог</a>
+                {% endif %}
+                <a href="/login">Вход</a>
+                <a href="/register">Регистрация</a>
+                
+                {% if session.get('role') == 'admin' %}
+                <a href="/admin">Админ-панель</a>
+                {% endif %}
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <h2>Каталог продукции АО "Объединенная двигателестроительная корпорация"</h2>
+                <p>Информационная система предназначена для хранения, поиска и просмотра информации
+                    о продукции корпорации, ее категориях и текущем статусе разработки.
+                </p>
+                <p>Для получения доступа к каталогу необходимо авторизоваться в системе.</p>
+                {%if session.get('user_id') %}
+                <a class="button" href="/catalog">Перейти в каталог</a>
+                {% else %}
+                <a class="button" href="/login">Войти в систему</a>
+                {% endif %}
+            </section>
+        </main>
+    </body>
+</html>

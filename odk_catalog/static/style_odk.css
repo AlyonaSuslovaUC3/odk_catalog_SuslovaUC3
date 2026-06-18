@@ -1,0 +1,190 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #333;
+    background-color: #f4f6f9;
+}
+header {
+    color: white;
+    background: linear-gradient(135deg, #851f1f, #b62a2a);
+    padding: 25px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.logout_a {
+    color: white;
+}
+header h1 {
+    margin: 0;
+}
+nav {
+    margin: 15px 0 0 0;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px 0 0;
+    font-weight: 500;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px;
+}
+.hero {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.product-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 20px;
+    margin: 0 0 20px 0;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+.product-card h2, .product-card h3 {
+    color: #9e2424;
+    margin: 0 20px 0 0;
+    flex: 1;
+}
+.product-card a {
+    color: #9e2424;
+    font-weight: 600;
+    text-decoration: none;
+}
+.product-card a:hover {
+    text-decoration: underline;
+}
+.product-card .product-text {
+    flex: 1;
+}
+.product-card img {
+    width: 185px;
+    flex-shrink: 0;
+}
+
+.form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    max-width: 500px;
+}
+.form-container input,
+.form-container textarea,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    margin: 0 0 15px 0;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+.form-container button {
+    color: white;
+    background-color: #a02424;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+}
+.form-container label {
+    display: block;
+    margin: 15px 0 5px 0;
+}
+.error-message {
+    color: #dc2626;
+    margin: 15px 0 0 0;
+    text-align: center;
+    font-weight: bold;
+}
+.button {
+    display: inline-block;
+    color: white;
+    background-color: #9e2424;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.button:hover {
+    background-color: #c02d2d;
+}
+
+hr {
+    margin: 40px 0;
+    border: none;
+    border-top: 1px solid #ddd;
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+.img1 {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.audit-table {
+    width: 100%;
+    border-radius: 15px;
+    border-collapse: collapse;
+    background-color: white;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+.audit-table th {
+    color: white;
+    background-color: #9e2424;
+    padding: 15px;
+    text-align: left;
+}
+.audit-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+.audit-table tr:hover {
+    background-color: #f5f8ff;
+}
+.success-status {
+    color: #16a34a;
+    font-weight: bold;
+}
+.error-status {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding: 15px;
+    }
+    .form-container {
+        max-width: 100%;
+    }
+    header {
+        padding: 20px;
+    }
+}

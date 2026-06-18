@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Админ-панель</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Панель администратора</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/catalog">Каталог</a>
+                <a href="/categories">Управление категориями</a>
+                <a href="/users">Управление пользователями</a>
+                <a href="/audit_log">Журнал авторизации</a>
+                <a href="/logout">Выход</a>
+            </nav>
+        </header>
+        <main>
+            <h2>Добавление продуктов</h2>
+            <form method="POST" action="/add_product" class="form-container">
+                <select name="category_id" required>
+                    {%for category in categories %}
+                    <option value="{{ category['category_id'] }}">
+                        {{ category['category_name'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <input
+                    type="text"
+                    name="product_name"
+                    placeholder="Название продукта"
+                    required
+                >
+                <input
+                    type="text"
+                    name="development_status"
+                    placeholder="Статус разработки"
+                    required
+                >
+                <textarea
+                    name="description"
+                    placeholder="Описание"
+                    rows="5"
+                    required
+                ></textarea>
+                <input
+                    type="text"
+                    name="image_path"
+                    placeholder="Имя файла изображения"
+                >
+                <button type="submit">Добавить продукт</button>
+            </form>
+            <hr>
+            <h2>Список продуктов</h2>
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-text">
+                    <h3>{{ product['product_name'] }}</h3>
+                    <p>{{ product['category_name'] }}</p>
+                    <p>{{ product['development_status'] }}</p>
+                    <p>{{ product['description'] }}</p>
+                    <a href="/edit_product/{{ product['product_id'] }}">Редактировать</a>
+                <a href="/delete_product/{{ product['product_id'] }}">Удалить</a>
+                </div>
+                {% if product['image_path'] %}
+                <img src="{{ url_for('static', filename='images/' + product['image_path']) }}"
+                alt="{{ product['product_name'] }}">
+                {% else %}
+                <img src="{{ url_for('static', filename='images/default.png') }}" alt="Нет изображения">
+                {% endif %}
+            </div>
+            {% endfor %}
+        </main>
+    </body>
+</html>

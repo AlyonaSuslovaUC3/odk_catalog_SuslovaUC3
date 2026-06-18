@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Изменение роли</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Изменение роли</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/admin">Админ-панель</a>
+                <a href="/">Главная</a>
+            </nav>
+        </header>
+        <main>
+            <form method="POST" class="form-container">
+                <select name="role_id">
+                    {% if user['user_id'] != session['user_id'] %}
+                    {% for role in roles %}
+                    <option
+                        value="{{ role['role_id'] }}"
+                    > {{role['role_name'] }}</option>
+                    {% endfor %}
+                    {% endif %}
+                </select>
+                <button type="submit">Сохранить</button>
+            </form>
+        </main>
+    </body>
+</html>

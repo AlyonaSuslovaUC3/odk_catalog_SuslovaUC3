@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Редактирование продуктов</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Редактирование продукта</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/admin">Назад</a>
+            </nav>
+        </header>
+        <main>
+            <form method="POST" class="form-container">
+                <input
+                    type="text"
+                    name="product_name"
+                    value="{{ product['product_name'] }}"
+                    required
+                >
+                <input
+                    type="text"
+                    name="development_status"
+                    value="{{ product['development_status'] }}"
+                    required
+                >
+                <textarea
+                    name="description"
+                    rows="5"
+                    required
+                >{{ product['description'] }}</textarea>
+                <input
+                    type="text"
+                    name="image_path"
+                    value="{{ product['image_path'] }}"
+                >
+                <button type="submit">Сохранить изменения</button>
+            </form>
+        </main>
+    </body>
+</html>

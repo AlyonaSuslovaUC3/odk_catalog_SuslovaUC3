@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+        <title>Пользователи</title>
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Пользователи</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/admin">Админ-панель</a>
+                <a href="/">Главная</a>
+            </nav>
+        </header>
+        <main>
+        {% for user in users %}
+        <div class="product-card">
+            <div class="product-text">
+                <h3>{{ user['login'] }}</h3>
+                <p>Email: {{ user['email'] }}</p>
+                <p>Роль: <strong>{{ user['role_name'] }}</strong></p>
+                {% if user['user_id'] != session['user_id'] %}
+                <a href="/change_role/{{ user['user_id'] }}">Изменить роль</a>
+                <br><br>
+                <a href="/delete_user/{{ user['user_id'] }}" 
+                onclick="return confirm('Удалить пользователя?')">Удалить пользователя</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </body>
+</html>

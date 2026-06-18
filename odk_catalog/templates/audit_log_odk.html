@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+        <title>Журнал авторизации</title>
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h2>Журнал авторизации</h2>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/admin">Админ-панель</a>
+                <a href="/catalog">Каталог</a>
+                <a href="/logout">Выход</a>
+            </nav>
+        </header>
+        <main>
+            <div class="hero">
+                <h2>История действий пользователей</h2>
+                <p>В журнале отображаются входы в систему, 
+                    выходы из системы, изменения ролей, операции с продукцией 
+                    и каталогами.
+                </p>
+            </div>
+            <br>
+            {% if logs %}
+            <table class="audit-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Пользователь</th>
+                        <th>Действие</th>
+                        <th>Статус</th>
+                        <th>Дата и время</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td>{{ log['log_id'] }}</td>
+                        <td>{% if log['login'] %}
+                                {{ log['login'] }}
+                            {% else %}
+                                Неизвестный пользователь
+                            {% endif %}
+                        </td>
+                        <td>{{ log['action'] }}</td>
+                        <td>{% if log['status'] == 'Успешно' %}
+                            <span class="success-status">{{ log['status'] }}</span>
+                            {% else %}
+                            <span class="error-status">{{ log['status'] }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ log['created_at'] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="product-card">
+                <h3>Журнал пуст</h3>
+                <p>На данный момент записи отсутствуют</p>
+            </div>
+            {% endif %}
+        </main>
+    </body>
+</html>

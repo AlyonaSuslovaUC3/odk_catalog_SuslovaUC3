@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Категории</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Управление категориями</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/admin">Админ-панель</a>
+                <a href="/catalog">Каталог</a>
+            </nav>
+        </header>
+        <main>
+            <h2>Добавление категории</h2>
+            <form method="POST" action="/add_category" class="form-container">
+                <input
+                    type="text"
+                    name="category_name"
+                    placeholder="Название категории"
+                    required
+                >
+                <textarea
+                    name="description"
+                    placeholder="Описание категории"
+                    rows="4"
+                ></textarea>
+                <button type="submit">Добавить категорию</button>
+            </form>
+            <hr>
+            <h2>Список категорий</h2>
+            {% for category in categories %}
+            <div class="product-card">
+                <div class="product-text">
+                    <h3>{{ category['category_name'] }}</h3>
+                    <p>{{ category['description'] }}</p>
+                     <a href="/edit_category/{{ category['category_id'] }}">Редактировать</a>
+                    <a href="/delete_category/{{ category['category_id'] }}">Удалить</a>
+                </div>
+            </div>
+            {% endfor %}
+        </main>
+    </body>
+</html>

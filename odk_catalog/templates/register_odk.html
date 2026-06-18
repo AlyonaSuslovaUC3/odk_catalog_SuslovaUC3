@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Регистрация</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Регистрация</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/login">Вход</a>
+            </nav>
+        </header>
+        <main>
+            <form method="POST" class="form-container">
+                <input
+                    type="text"
+                    name="login"
+                    placeholder="Логин"
+                    required
+                >
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    required
+                >
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Пароль"
+                    required
+                >
+                <button type="submit">Зарегистрироваться</button>
+            </form>
+        </main>
+    </body>
+</html>

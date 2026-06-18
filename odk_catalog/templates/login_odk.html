@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Авторизация</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Авторизация</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/register">Регистрация</a>
+            </nav>
+        </header>
+        <main>
+            <form method="POST" class="form-container">
+                <input
+                    type="text"
+                    name="login"
+                    placeholder="Логин"
+                    required
+                >
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Пароль"
+                    required
+                >
+                <button type="submit">Войти</button>
+                <p>
+                    <a href="{{ url_for('restore_password') }}">Забыли пароль?</a>
+                </p>
+            </form>
+        </main>
+    </body>
+</html>

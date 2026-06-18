@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <title>Каталог</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style_odk.css') }}">
+    </head>
+    <body>
+        <header>
+            <div class="header-container">
+                <h1>Каталог продукции</h1>
+                <img src="{{ url_for('static', filename='images/odk_logo2.png') }}" class="img1" alt="odk_logo" width="130">
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/logout">Выход</a>
+            </nav>
+        </header>
+        <main>
+            <form method="GET" class="form-container">
+                <select name="category_id">
+                    <option value="">Все категории</option>
+                    {% for category in categories %}
+                    <option
+                        value="{{ category['category_id'] }}"
+                        {% if selected_category and
+                            selected_category|int == category['category_id'] %}
+                            selected
+                        {% endif %}
+                    >{{ category['category_name'] }}
+                    </option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Применить</button>
+            </form>
+            <br>
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-text">
+                    <h2>{{ product['product_name'] }}</h2>
+                    <p><strong>Категория: </strong>{{ product['category_name'] }}</p>
+                    <p><strong>Статус:</strong>
+                    {{ product['development_status'] }}</p>
+                    <p>{{ product['description'] }}</p>
+                </div>
+                {% if product['image_path'] %}
+                <img src="{{ url_for('static', filename='images/' + product['image_path']) }}"
+                alt="{{ product['product_name'] }}">
+                {% else %}
+                <img src="{{ url_for('static', filename='images/default.png') }}" alt="Нет изображения">
+                {% endif %}
+            </div>
+            {% endfor %}
+        </main>
+    </body>
+</html>
